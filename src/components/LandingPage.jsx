@@ -5,12 +5,17 @@ import {
   Check,
   Clock,
   CreditCard,
+  Handshake,
+  HeartPulse,
   Leaf,
   Magnet,
   MessageCircle,
   MoonStar,
   Sparkles,
   Sprout,
+  Sun,
+  TrendingUp,
+  Trophy,
   Video,
   Wind,
 } from 'lucide-react';
@@ -18,6 +23,7 @@ import {
   AFTER_REGISTER_STEPS,
   FAQS,
   FOUR_DAY_ARC,
+  LIFE_PILLARS,
   METHOD_STEPS,
   PAIN_POINTS,
   STORY_BRIDGE,
@@ -43,6 +49,11 @@ const ICON_MAP = {
   badgeCheck: BadgeCheck,
   messageCircle: MessageCircle,
   video: Video,
+  heartPulse: HeartPulse,
+  trendingUp: TrendingUp,
+  sun: Sun,
+  handshake: Handshake,
+  trophy: Trophy,
 };
 
 function PremiumIcon({ name, size = 20 }) {
@@ -190,6 +201,22 @@ export default function LandingPage({ onReserveClick }) {
           </div>
         </header>
 
+        {/* 5 LIFE PILLARS STRIP */}
+        <section className="pillars-strip" aria-label="Core life pillars">
+          <div className="pillars-grid">
+            {LIFE_PILLARS.map((pillar, idx) => (
+              <Reveal key={pillar.id} delay={idx * 60}>
+                <div className="pillar-tile">
+                  <div className="icon-badge icon-badge-center" style={{ marginBottom: '8px' }}>
+                    <PremiumIcon name={pillar.iconName} size={20} />
+                  </div>
+                  <span className="pillar-label">{pillar.label}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* PROBLEM */}
         <section className="section" aria-labelledby="problem-heading">
           <Reveal>
@@ -222,19 +249,44 @@ export default function LandingPage({ onReserveClick }) {
 
         {/* STORYTELLING BRIDGE */}
         <section className="section" aria-labelledby="story-heading">
-          <Reveal variant="scale">
-            <div className="story-card">
-              <p className="section-kicker">{STORY_BRIDGE.kicker}</p>
-              <h2 id="story-heading" className="section-heading">
-                {STORY_BRIDGE.headingStart}
-                <em>{STORY_BRIDGE.headingAccent}</em>
-              </h2>
-              <div className="story-paragraphs">
-                {STORY_BRIDGE.paragraphs.map((para) => (
-                  <p key={para} style={{ margin: 0 }}>
-                    {para}
-                  </p>
-                ))}
+          <Reveal>
+            <div className="story-split-card">
+              <div className="story-split-left">
+                <p className="section-kicker">
+                  {STORY_BRIDGE.kicker}
+                </p>
+                <h2 id="story-heading" className="section-heading">
+                  {STORY_BRIDGE.headingStart}
+                  <em>{STORY_BRIDGE.headingAccent}</em>
+                </h2>
+                <div className="story-paragraphs">
+                  {STORY_BRIDGE.paragraphs.map((para) => (
+                    <p key={para} style={{ margin: 0 }}>
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              <div className="story-compare-box">
+                <div className="compare-block compare-old">
+                  <span className="compare-label">Without Alignment</span>
+                  <ul>
+                    <li>Forcing confidence with rehearsed words</li>
+                    <li>Mental exhaustion &amp; scattered focus</li>
+                    <li>Old stress patterns returning under pressure</li>
+                  </ul>
+                </div>
+                <div className="compare-block compare-new">
+                  <span className="compare-label compare-label-gold">
+                    With Ilmu Gendam &amp; Magnetism
+                  </span>
+                  <ul>
+                    <li>Calm, grounded presence before you speak</li>
+                    <li>Steady nervous system &amp; sharp awareness</li>
+                    <li>Natural magnetism people instinctively trust</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -365,6 +417,20 @@ export default function LandingPage({ onReserveClick }) {
                     </p>
                   ))}
                 </div>
+                <div className="mentor-stats">
+                  <div className="mentor-stat">
+                    <strong>1,800+</strong>
+                    <span>Community</span>
+                  </div>
+                  <div className="mentor-stat">
+                    <strong>4 Days</strong>
+                    <span>Live Zoom</span>
+                  </div>
+                  <div className="mentor-stat">
+                    <strong>5 Arts</strong>
+                    <span>Integrated</span>
+                  </div>
+                </div>
                 <div className="mentor-tags">
                   <span className="mentor-tag">Ilmu Gendam</span>
                   <span className="mentor-tag">Ancient Magnetism</span>
@@ -434,24 +500,33 @@ export default function LandingPage({ onReserveClick }) {
         {/* FINAL CTA */}
         <section className="section" ref={finalCtaRef} aria-labelledby="final-heading">
           <Reveal variant="scale">
-            <div className="narrow-wrap" style={{ textAlign: 'center' }}>
-              <h2 id="final-heading" className="section-heading">
-                Your seat is waiting
-              </h2>
-              <p className="section-lead">
-                {WORKSHOP.subtitle} • Special entry pass for ₹{WORKSHOP.price}
-              </p>
-
-              <CountdownTimer variant="boxes" />
-
-              <button
-                type="button"
-                className="cta-button"
-                style={{ maxWidth: '420px' }}
-                onClick={onReserveClick}
-              >
-                Reserve My Seat Now — ₹{WORKSHOP.price}
-              </button>
+            <div className="final-banner">
+              <div className="final-banner-copy">
+                <p className="section-kicker">
+                  Limited Live Batch Seats
+                </p>
+                <h2
+                  id="final-heading"
+                  className="section-heading"
+                  style={{ marginBottom: '8px' }}
+                >
+                  Your seat is <em>waiting</em>
+                </h2>
+                <p className="card-text" style={{ maxWidth: '460px' }}>
+                  Join {WORKSHOP.mentorName} for the {WORKSHOP.subtitle} ({WORKSHOP.title}) and
+                  lock in your entry pass for just <strong>₹{WORKSHOP.price}</strong>.
+                </p>
+              </div>
+              <div className="final-banner-action">
+                <CountdownTimer variant="boxes" />
+                <button
+                  type="button"
+                  className="cta-button"
+                  onClick={onReserveClick}
+                >
+                  Reserve My Seat Now — ₹{WORKSHOP.price}
+                </button>
+              </div>
             </div>
           </Reveal>
         </section>

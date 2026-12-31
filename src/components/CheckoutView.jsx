@@ -9,6 +9,10 @@ export default function CheckoutView({ onBack }) {
   const [selectedAddOns, setSelectedAddOns] = useState([]);
   const [submitted, setSubmitted] = useState(false);
 
+  const unlockInput = (e) => {
+    e.currentTarget.removeAttribute('readonly');
+  };
+
   const total = useMemo(() => {
     const addOnSum = ADD_ONS.filter((item) => selectedAddOns.includes(item.id)).reduce(
       (sum, item) => sum + item.price,
@@ -92,7 +96,7 @@ export default function CheckoutView({ onBack }) {
           ← Back to Workshop
         </button>
 
-        <form onSubmit={handleSubmit} noValidate className="checkout-layout">
+        <form onSubmit={handleSubmit} noValidate autoComplete="off" className="checkout-layout">
           <div>
             <div className="checkout-summary-card">
               <h2 className="form-section-title">
@@ -103,7 +107,12 @@ export default function CheckoutView({ onBack }) {
                 <label htmlFor="full-name">Full Name *</label>
                 <input
                   id="full-name"
+                  name="field_a1"
                   type="text"
+                  readOnly
+                  onFocus={unlockInput}
+                  autoComplete="one-time-code"
+                  data-lpignore="true"
                   placeholder="Enter your full name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -117,8 +126,13 @@ export default function CheckoutView({ onBack }) {
                   <span className="phone-prefix">🇮🇳 +91</span>
                   <input
                     id="whatsapp-phone"
-                    type="tel"
+                    name="field_b2"
+                    type="text"
                     inputMode="numeric"
+                    readOnly
+                    onFocus={unlockInput}
+                    autoComplete="one-time-code"
+                    data-lpignore="true"
                     placeholder="10-digit WhatsApp number"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -131,7 +145,13 @@ export default function CheckoutView({ onBack }) {
                 <label htmlFor="email-input">Email *</label>
                 <input
                   id="email-input"
-                  type="email"
+                  name="field_c3"
+                  type="text"
+                  inputMode="email"
+                  readOnly
+                  onFocus={unlockInput}
+                  autoComplete="one-time-code"
+                  data-lpignore="true"
                   placeholder="you@example.com"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}

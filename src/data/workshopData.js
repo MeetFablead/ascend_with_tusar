@@ -26,6 +26,14 @@ export const WORKSHOP = {
   facebookUrl: 'https://www.facebook.com/1319740194565377',
 };
 
+export const LIFE_PILLARS = [
+  { id: 'health', iconName: 'heartPulse', label: 'Health & Well-Being' },
+  { id: 'wealth', iconName: 'trendingUp', label: 'Wealth & Prosperity' },
+  { id: 'happiness', iconName: 'sun', label: 'Happiness' },
+  { id: 'relationship', iconName: 'handshake', label: 'Relationships' },
+  { id: 'success', iconName: 'trophy', label: 'Success' },
+];
+
 export const PAIN_POINTS = [
   {
     id: 'presence',
