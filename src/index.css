@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #09080f;
+  --bg-surface: #12101c;
+  --bg-card: #181525;
+  --bg-card-hover: #1f1b30;
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-strong: rgba(244, 185, 66, 0.45);
+  --gold-primary: #f4b942;
+  --gold-soft: #e2c275;
+  --gold-dark: #c78d1c;
+  --text-primary: #f7f4eb;
+  --text-secondary: #b7b1c8;
+  --text-muted: #847d99;
+  --danger: #ff6b6b;
+  --success: #4ade80;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* shadcn semantic tokens */
+  --background: #09080f;
+  --foreground: #f7f4eb;
+  --muted-foreground: #b7b1c8;
+  --border: rgba(212, 175, 55, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+
+  a {
+    color: inherit;
+  }
+}
